@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Happy Birthday, Gopika Shree</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: Georgia, serif;
+            color: white;
+            background: #18002f
+        }
+
+        body:before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle, #8b2d9b44, transparent 55%);
+            pointer-events: none
+        }
+
+        .page {
+            max-width: 1100px;
+            margin: auto;
+            padding: 15px
+        }
+
+        .hero {
+            min-height: 90vh;
+            border-radius: 28px;
+            background: linear-gradient(#16002b33, #16002bcc), url("birthday-art.png") center/cover;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden
+        }
+
+        .content {
+            padding: 45px 20px 80px
+        }
+
+        h1 {
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-style: italic;
+            text-shadow: 0 0 20px #ff5dcc;
+            margin: 0
+        }
+
+        .subtitle {
+            font-size: 1.2rem
+        }
+
+        .cta {
+            padding: 14px 24px;
+            border: 0;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            background: #ffd7f5;
+            color: #351044;
+            transition: transform 0.2s, background 0.2s
+        }
+
+        .cta:hover {
+            transform: scale(1.03);
+            background: #ffffff;
+        }
+
+        .section {
+            margin-top: 25px;
+            padding: 55px 20px;
+            border-radius: 28px;
+            background: #25083fa8;
+            text-align: center
+        }
+
+        .section h2 {
+            font-size: 3rem;
+            color: #ffd8f5
+        }
+
+        /* --- 3D ALBUM BOOK STYLING --- */
+        .real-album-container {
+            max-width: 900px;
+            margin: 30px auto;
+            perspective: 1500px;
+            padding: 10px;
+        }
+
+        .album-book {
+            background: linear-gradient(135deg, #2b0840 0%, #16002b 100%);
+            border: 14px solid #3d0d5a;
+            border-radius: 20px;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.8),
+                inset 0 0 15px rgba(0, 0, 0, 0.6),
+                inset 0 0 0 2px rgba(255, 215, 245, 0.3);
+            position: relative;
+            padding: 25px;
+            overflow: hidden;
+            min-height: 540px;
+        }
+
+        /* Gold Metallic Book Corners */
+        .album-book::before, .album-book::after {
+            content: "";
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            border: 3px solid #ffd700;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .album-book::before {
+            top: 8px;
+            left: 8px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .album-book::after {
+            bottom: 8px;
+            right: 8px;
+            border-left: none;
+            border-top: none;
+        }
+
+        /* CLOSED ALBUM COVER OVERLAY */
+        .album-cover {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(38, 8, 63, 0.8), rgba(22, 0, 43, 0.9)), url("birthday-art.png") center/cover;
+            z-index: 8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s ease;
+            transform-origin: left center;
+            box-shadow: 10px 0 30px rgba(0,0,0,0.5);
+        }
+
+        .album-cover.unlocked {
+            transform: rotateY(-120deg);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .cover-badge {
+            background: rgba(38, 8, 63, 0.85);
+            border: 2px solid #ffd700;
+            padding: 25px 40px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .cover-badge h3 {
+            margin: 0;
+            font-size: 2.2rem;
+            color: #ffd8f5;
+            font-style: italic;
+        }
+
+        .cover-badge p {
+            margin: 10px 0 0 0;
+            color: #f3b0e6;
+            font-size: 1rem;
+        }
+
+        .book-spread {
+            display: flex;
+            background: #fdfbf7;
+            border-radius: 12px;
+            min-height: 480px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #d4c3b3;
+        }
+
+        /* Center Spine Indentation & Shadow */
+        .spine-crease {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 30px;
+            transform: translateX(-50%);
+            background: linear-gradient(to right, 
+                rgba(0,0,0,0.2) 0%, 
+                rgba(0,0,0,0.05) 40%, 
+                rgba(0,0,0,0.4) 50%, 
+                rgba(0,0,0,0.05) 60%, 
+                rgba(0,0,0,0.2) 100%);
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .page-left, .page-right {
+            flex: 1;
+            padding: 30px 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            color: #333;
+            background: repeating-linear-gradient(#fdfbf7, #fdfbf7 29px, #e8dfd5 30px);
+        }
+
+        .page-left {
+            border-right: 1px solid #e0d0c0;
+        }
+
+        /* Photo Frame Style */
+        .photo-mount {
+            background: #ffffff;
+            padding: 12px 12px 18px 12px;
+            border-radius: 4px;
+            box-shadow: 
+                0 8px 20px rgba(0, 0, 0, 0.15),
+                inset 0 0 4px rgba(0, 0, 0, 0.05);
+            transform: rotate(-1.5deg);
+            max-width: 90%;
+            width: 320px;
+            transition: transform 0.4s ease, opacity 0.3s ease;
+            border: 1px solid #eaeaea;
+            position: relative;
+        }
+
+        .photo-mount img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 2px;
+            display: block;
+            border: 1px solid #eee;
+        }
+
+        .photo-caption-handwritten {
+            font-family: 'Comic Sans MS', 'Caveat', cursive, Georgia;
+            color: #4a354f;
+            margin-top: 12px;
+            font-size: 1.05rem;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .page-decorations {
+            text-align: center;
+            padding: 15px;
+            color: #5c4463;
+        }
+
+        .page-decorations h3 {
+            margin: 0 0 10px 0;
+            font-style: italic;
+            color: #2b0840;
+            font-size: 1.6rem;
+        }
+
+        .page-decorations p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #66506d;
+        }
+
+        .book-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding: 0 10px;
+        }
+
+        .book-btn {
+            background: linear-gradient(135deg, #ffd7f5, #f3b0e6);
+            color: #351044;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .book-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            background: #ffffff;
+        }
+
+        .book-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .album-counter {
+            color: #ffd8f5;
+            font-size: 1.1rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .album-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .upload-btn {
+            display: inline-block;
+        }
+
+        /* Page Flip Animation */
+        .flipping .photo-mount {
+            transform: rotateY(-90deg) scale(0.9);
+            opacity: 0;
+        }
+
+        /* VERIFICATION PASSCODE MODAL */
+        .passcode-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(9, 0, 22, 0.85);
+            backdrop-filter: blur(8px);
+        }
+
+        .passcode-modal.show {
+            display: flex;
+        }
+
+        .passcode-box {
+            background: #25083f;
+            border: 1px solid #ffffff33;
+            border-radius: 24px;
+            padding: 35px 30px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        .passcode-box h3 {
+            margin: 0 0 10px 0;
+            color: #ffd8f5;
+            font-size: 1.8rem;
+        }
+
+        .passcode-box p {
+            color: #e5cce3;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .passcode-input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 2px solid #ffd7f5;
+            background: #16002b;
+            color: white;
+            font-size: 1.1rem;
+            text-align: center;
+            outline: none;
+            margin-bottom: 15px;
+        }
+
+        .passcode-error {
+            color: #ff6b8b;
+            font-size: 0.85rem;
+            margin-top: 8px;
+            display: none;
+        }
+
+        @media(max-width: 768px) {
+            .book-spread {
+                flex-direction: column;
+                min-height: auto;
+            }
+
+            .spine-crease {
+                width: 100%;
+                height: 20px;
+                left: 0;
+                top: 50%;
+                transform: translateY(-50%);
+                background: linear-gradient(to bottom, 
+                    rgba(0,0,0,0.2) 0%, 
+                    rgba(0,0,0,0.4) 50%, 
+                    rgba(0,0,0,0.2) 100%);
+            }
+
+            .page-left {
+                border-right: none;
+                border-bottom: 1px solid #e0d0c0;
+                padding: 20px 15px;
+            }
+
+            .page-right {
+                padding: 20px 15px;
+            }
+
+            .photo-mount img {
+                height: 200px;
+            }
+        }
+
+        /* RESPONSIVE WISHES OVERLAY (NO SCROLLBAR & COMPACT STICKERS) */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            background: #090016eF;
+            backdrop-filter: blur(10px);
+        }
+
+        .overlay.show {
+            display: flex;
+        }
+
+        .box {
+            width: 95%;
+            max-width: 950px;
+            max-height: 95vh;
+            overflow: hidden;
+            padding: 15px 20px;
+            border-radius: 20px;
+            background: #26083ff5;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .close {
+            align-self: flex-end;
+            border: 0;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            background: #ffffff22;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .box h2 {
+            text-align: center;
+            color: #ffd8f5;
+            font-size: clamp(1.4rem, 4vw, 2.2rem);
+            margin: 0 0 2px 0;
+        }
+
+        .modal-subtitle {
+            text-align: center;
+            margin: 0 0 10px 0;
+            font-size: clamp(0.75rem, 2vw, 0.95rem);
+            color: #f5dff2;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            align-items: stretch;
+        }
+
+        .sticker {
+            padding: 6px;
+            background: #ffffff09;
+            border: 1px solid #ffffff22;
+            border-radius: 12px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        .sticker img {
+            width: 100%;
+            max-height: 70px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .sticker b {
+            display: block;
+            margin-top: 4px;
+            font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+            color: #ffd8f5;
+        }
+
+        .sticker p {
+            font-size: clamp(0.6rem, 1.2vw, 0.75rem);
+            line-height: 1.25;
+            color: #f5dff2;
+            margin: 3px 0 0 0;
+        }
+
+        .footer-note {
+            text-align: center;
+            line-height: 1.3;
+            color: #ffe7f8;
+            font-size: clamp(0.7rem, 1.8vw, 0.9rem);
+            margin: 10px 0 0 0;
+        }
+
+        .instagram-card {
+            max-width: 720px;
+            margin: 10px auto 0;
+            padding: 30px;
+            text-align: center;
+            border-radius: 26px;
+            background: linear-gradient(145deg, rgba(255, 80, 180, .12), rgba(100, 50, 200, .16));
+            border: 1px solid rgba(255, 190, 240, .2);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, .25);
+        }
+
+        .instagram-handle {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #ffd8f5;
+            margin: 8px 0 18px;
+        }
+
+        .instagram-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 13px 23px;
+            border-radius: 999px;
+            text-decoration: none;
+            color: #351044;
+            background: linear-gradient(135deg, #fff, #ffd0f4);
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(255, 100, 215, .3);
+            transition: .2s;
+        }
+
+        .instagram-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        @media(max-width: 768px) {
+            .grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 6px;
+            }
+            .sticker img {
+                max-height: 55px;
+            }
+        }
+
+        @media(max-width: 480px) {
+            .grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 5px;
+            }
+            .sticker img {
+                max-height: 45px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="page">
+        <header class="hero">
+            <div class="content">
+                <h1>Happy Birthday,<br>Gopika Shree</h1>
+                <p class="subtitle">Celebrating the most special person in my life</p>
+                <button class="cta" onclick="openSurprise()">Open Your Surprise</button>
+            </div>
+        </header>
+
+        <section class="section">
+            <h2>For You</h2>
+            <p>May your day sparkle as brightly as the stars above, and may the year ahead bring you endless reasons to smile, unforgettable memories, and all the happiness you deserve.</p>
+        </section>
+
+        <!-- GRAPHIC REALISTIC 3D ALBUM SECTION -->
+        <section class="section">
+            <h2>Gopika's Memory Book</h2>
+            <p>Click the closed cover to unlock and open the book</p>
+
+            <div class="real-album-container">
+                <div class="album-book">
+                    <!-- CLOSED ALBUM COVER -->
+                    <div class="album-cover" id="albumCover" onclick="promptVerification()">
+                        <div class="cover-badge">
+                            <h3>Gopika's Memory Album</h3>
+                            <p>Click to Unlock & Open</p>
+                        </div>
+                    </div>
+
+                    <div class="book-spread" id="bookSpread">
+                        <div class="spine-crease"></div>
+                        
+                        <!-- Left Page (Main Photo Frame) -->
+                        <div class="page-left">
+                            <div class="photo-mount" id="photoMount">
+                                <img id="bookImg" src="" alt="Memory Photo">
+                                <div class="photo-caption-handwritten" id="bookCaption">Birthday Magic</div>
+                            </div>
+                        </div>
+
+                        <!-- Right Page (Note & Story) -->
+                        <div class="page-right">
+                            <div class="page-decorations">
+                                <h3 id="pageTitle">Memory #1</h3>
+                                <p id="pageStory">Every photo holds a quiet star of joy. Cherishing all the smiles and warmth shared together throughout this year.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Book Controls -->
+                    <div class="book-controls">
+                        <button class="book-btn" id="prevBookBtn" onclick="turnPage(-1)">Turn Back</button>
+                        <span class="album-counter" id="bookCounter">Page 1 of 3</span>
+                        <button class="book-btn" id="nextBookBtn" onclick="turnPage(1)">Turn Page</button>
+                    </div>
+
+                    <!-- Photo Management inside the Book Section -->
+                    <div class="album-actions">
+                        <label class="cta upload-btn">Add Photos
+                            <input id="photoInput" type="file" accept="image/*" multiple hidden>
+                        </label>
+                        <button class="cta" onclick="deleteCurrentPage()">Delete Current Page</button>
+                        <button class="cta" onclick="clearAlbum()">Clear Album</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>One More Thing</h2>
+            <button class="cta" onclick="openSurprise()">Reveal Message</button>
+        </section>
+
+        <section class="section" id="instagram">
+            <h2>Instagram</h2>
+            <p class="lead">Follow Gopika and see more beautiful moments</p>
+            <div class="instagram-card">
+                <div class="instagram-handle">@_gopzz_tiamo___</div>
+                <a class="instagram-btn" href="https://www.instagram.com/_gopzz_tiamo___/" target="_blank" rel="noopener noreferrer">Visit Instagram</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- VERIFICATION CODE MODAL -->
+    <div class="passcode-modal" id="passcodeModal">
+        <div class="passcode-box">
+            <h3>Enter Secret Passcode</h3>
+            <p>Please enter the verification code to open Gopika's Memory Book:</p>
+            <input type="password" id="passcodeInput" class="passcode-input" placeholder="Enter code..." onkeydown="if(event.key==='Enter') verifyPasscode()">
+            <button class="cta" onclick="verifyPasscode()">Unlock Album</button>
+            <div class="passcode-error" id="passcodeError">Incorrect verification code. Please try again!</div>
+        </div>
+    </div>
+
+    <!-- WISHES OVERLAY -->
+    <div class="overlay" id="overlay">
+        <div class="box">
+            <button class="close" onclick="closeSurprise()">×</button>
+            <h2>For Gopika Shree</h2>
+            <p class="modal-subtitle">A special wish from every sticker</p>
+            <div class="grid">
+                <div class="sticker">
+                    <img src="stickers/RM.jpg" alt="RM">
+                    <b>RM</b>
+                    <p>May your dreams grow bigger than the sky. Happy Birthday!</p>
+                </div>
+                <div class="sticker">
+                    <img src="stickers/Jin.jpg" alt="Jin">
+                    <b>Jin</b>
+                    <p>Wishing you laughter, love and beautiful moments.</p>
+                </div>
+                <div class="sticker">
+                    <img src="stickers/SUGA.jpg" alt="SUGA">
+                    <b>SUGA</b>
+                    <p>Keep going at your own pace and make every day your masterpiece.</p>
+                </div>
+                <div class="sticker">
+                    <img src="stickers/jhope.jpg" alt="j-hope">
+                    <b>j-hope</b>
+                    <p>May your life stay bright, warm and full of hope.</p>
+                </div>
+                <div class="sticker">
+                    <img src="stickers/Jimin.jpg" alt="Jimin">
+                    <b>Jimin</b>
+                    <p>You deserve all the kindness and happiness in the world.</p>
+                </div>
+                <div class="sticker">
+                    <img src="stickers/V.jpg" alt="V">
+                    <b>V</b>
+                    <p>May every little moment become a memory you smile about forever.</p>
+                </div>
+                <div class="sticker">
+                    <img src="stickers/Jungkook.jpg" alt="Jungkook">
+                    <b>Jungkook</b>
+                    <p>Keep smiling, keep dreaming and make this year unforgettable!</p>
+                </div>
+            </div>
+            <p class="footer-note">Gopika Shree, this little birthday universe was made just for you. Happy Birthday!</p>
+        </div>
+    </div>
+
+    <script>
+        function openSurprise() {
+            document.getElementById('overlay').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSurprise() {
+            document.getElementById('overlay').classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('overlay').onclick = e => {
+            if (e.target.id === 'overlay') closeSurprise();
+        };
+
+        /* --- VERIFICATION & COVER UNLOCK LOGIC --- */
+        function promptVerification() {
+            document.getElementById('passcodeModal').classList.add('show');
+            document.getElementById('passcodeInput').focus();
+        }
+
+        function verifyPasscode() {
+            const code = document.getElementById('passcodeInput').value.trim();
+            const errorElement = document.getElementById('passcodeError');
+            
+            if (code === 'test') {
+                document.getElementById('passcodeModal').classList.remove('show');
+                document.getElementById('albumCover').classList.add('unlocked');
+                errorElement.style.display = 'none';
+                document.getElementById('passcodeInput').value = '';
+                openSurprise(); // Trigger wishes modal immediately after unlocking
+            } else {
+                errorElement.style.display = 'block';
+            }
+        }
+
+        let currentIndex = 0;
+        const albumKey = 'gopikaBirthdayAlbum';
+        const defaultAlbum = [
+            { src: 'birthday-art.png', caption: 'Birthday Magic' },
+            { src: 'birthday-art.png', caption: 'Starry Night' },
+            { src: 'birthday-art.png', caption: 'Made With Love' }
+        ];
+
+        function getAlbum() {
+            try {
+                return JSON.parse(localStorage.getItem(albumKey)) || defaultAlbum;
+            } catch (e) {
+                return defaultAlbum;
+            }
+        }
+
+        function saveAlbum(a) {
+            localStorage.setItem(albumKey, JSON.stringify(a));
+        }
+
+        /* --- 3D BOOK PAGE TURN LOGIC --- */
+        function renderBookPage() {
+            const album = getAlbum();
+            if (!album.length) {
+                document.getElementById('bookImg').src = '';
+                document.getElementById('bookCaption').innerText = 'No photos';
+                document.getElementById('pageTitle').innerText = 'Empty Album';
+                document.getElementById('pageStory').innerText = 'Upload some photos below to fill your memory book!';
+                document.getElementById('bookCounter').innerText = 'Page 0 of 0';
+                document.getElementById('prevBookBtn').disabled = true;
+                document.getElementById('nextBookBtn').disabled = true;
+                return;
+            }
+
+            if (currentIndex >= album.length) currentIndex = album.length - 1;
+            if (currentIndex < 0) currentIndex = 0;
+
+            const spread = document.getElementById('bookSpread');
+            spread.classList.add('flipping');
+
+            setTimeout(() => {
+                document.getElementById('bookImg').src = album[currentIndex].src;
+                document.getElementById('bookCaption').innerText = album[currentIndex].caption || 'A beautiful memory';
+                document.getElementById('pageTitle').innerText = `Memory #${currentIndex + 1}`;
+                document.getElementById('pageStory').innerText = `Capturing special moment #${currentIndex + 1}. Filled with smiles, happiness, and timeless memories created together!`;
+                document.getElementById('bookCounter').innerText = `Page ${currentIndex + 1} of ${album.length}`;
+                
+                document.getElementById('prevBookBtn').disabled = currentIndex === 0;
+                document.getElementById('nextBookBtn').disabled = currentIndex === album.length - 1;
+
+                spread.classList.remove('flipping');
+            }, 200);
+        }
+
+        function turnPage(dir) {
+            const album = getAlbum();
+            const newIndex = currentIndex + dir;
+            if (newIndex >= 0 && newIndex < album.length) {
+                currentIndex = newIndex;
+                renderBookPage();
+            }
+        }
+
+        function deleteCurrentPage() {
+            const a = getAlbum();
+            if (!a.length) return;
+            a.splice(currentIndex, 1);
+            saveAlbum(a);
+            renderBookPage();
+        }
+
+        function clearAlbum() {
+            if (confirm('Clear all photos from this album?')) {
+                localStorage.removeItem(albumKey);
+                currentIndex = 0;
+                renderBookPage();
+            }
+        }
+
+        document.getElementById('photoInput').addEventListener('change', e => {
+            const files = [...e.target.files];
+            if (!files.length) return;
+            const a = getAlbum();
+            Promise.all(files.map(f => new Promise(r => {
+                const rd = new FileReader();
+                rd.onload = () => r({ src: rd.result, caption: f.name.replace(/\.[^.]+$/, '') });
+                rd.readAsDataURL(f);
+            }))).then(items => {
+                saveAlbum(a.concat(items));
+                currentIndex = a.length;
+                renderBookPage();
+                e.target.value = '';
+            });
+        });
+
+        document.onkeydown = e => {
+            if (e.key === 'Escape') closeSurprise();
+            if (e.key === 'ArrowLeft') turnPage(-1);
+            if (e.key === 'ArrowRight') turnPage(1);
+        };
+
+        renderBookPage();
+    </script>
+</body>
+
+</html>
